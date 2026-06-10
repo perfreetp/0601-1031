@@ -1,16 +1,20 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Image, Text } from '@tarojs/components';
 import classnames from 'classnames';
+import { mockUsers, currentUser, expertUsers } from '@/data/mock-users';
 import styles from './index.module.scss';
 
 interface UserAvatarProps {
-  avatar: string;
+  userId?: string;
+  avatar?: string;
   nickname?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   showName?: boolean;
+  showExpert?: boolean;
   isExpert?: boolean;
   expertTag?: string;
   className?: string;
+  onClick?: () => void;
 }
 
 const sizeMap = {
@@ -22,16 +26,30 @@ const sizeMap = {
 };
 
 const UserAvatar: React.FC<UserAvatarProps> = ({
-  avatar,
-  nickname,
+  userId,
+  avatar: avatarProp,
+  nickname: nicknameProp,
   size = 'md',
   showName = false,
-  isExpert = false,
-  expertTag,
-  className
+  showExpert = false,
+  isExpert: isExpertProp,
+  expertTag: expertTagProp,
+  className,
+  onClick
 }) => {
+  const user = useMemo(() => {
+    if (!userId) return null;
+    const allUsers = [...mockUsers, currentUser, ...expertUsers];
+    return allUsers.find(u => u.id === userId);
+  }, [userId]);
+
+  const avatar = avatarProp || user?.avatar || `https://picsum.photos/seed/${userId || 'default'}/200/200`;
+  const nickname = nicknameProp || user?.nickname || '小绿芽';
+  const isExpert = (showExpert || isExpertProp) && (user?.isExpert || isExpertProp);
+  const expertTag = expertTagProp || user?.expertTag;
+
   return (
-    <View className={classnames(styles.container, className)}>
+    <View className={classnames(styles.container, className)} onClick={onClick}>
       <View
         className={classnames(
           styles.avatarWrapper,
@@ -44,17 +62,16 @@ const UserAvatar: React.FC<UserAvatarProps> = ({
           className={styles.avatar}
           src={avatar}
           mode="aspectFill"
-          onError={(e) => console.error('[UserAvatar] Image load error:', e)}
         />
         {isExpert && size !== 'xs' && (
-          <View className={styles.expertBadge}>达</View>
+          <View className={styles.expertBadge}>✓</View>
         )}
       </View>
-      {showName && nickname && (
+      {showName && (
         <View className={styles.nameRow}>
           <Text className={styles.nickname}>{nickname}</Text>
           {isExpert && expertTag && (
-            <Text className={styles.expertTag}>{expertTag}</Text>
+            <Text className={styles.expertTagText}>{expertTag}</Text>
           )}
         </View>
       )}

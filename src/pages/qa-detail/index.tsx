@@ -17,7 +17,7 @@ const QaDetail = () => {
   const answers = mockAnswers.filter(a => a.questionId === questionId)
   const store = useUserStore()
   const [sortBy, setSortBy] = useState<'best' | 'new'>('best')
-  const isFollowed = store.followedUsers.has(questioner.id)
+  const isFollowed = store.isFollowed(questioner.id)
 
   const handleFollow = () => {
     store.toggleFollow(questioner.id)

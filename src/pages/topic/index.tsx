@@ -18,7 +18,7 @@ const Topic = () => {
   const store = useUserStore()
 
   const [activeTab, setActiveTab] = useState<TopicTab>('hot')
-  const [isJoined, setIsJoined] = useState(false)
+  const isJoined = store.isJoinedTopic(topicId)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [sortBy, setSortBy] = useState<'hot' | 'new'>('hot')
 
@@ -41,9 +41,9 @@ const Topic = () => {
   const activeMembers = mockUsers.slice(0, 6)
 
   const handleJoin = () => {
-    setIsJoined(!isJoined)
+    store.toggleJoinTopic(topicId)
     Taro.showToast({
-      title: isJoined ? '已退出话题' : '成功加入话题',
+      title: !isJoined ? '成功加入话题' : '已退出话题',
       icon: 'success'
     })
   }

@@ -17,8 +17,8 @@ const VideoDetail = () => {
   const author = mockUsers.find(u => u.id === video?.userId) || mockUsers[0]
   const comments = mockComments.filter(c => c.videoId === videoId).slice(0, 5)
   const store = useUserStore()
-  const isLiked = store.likedVideos.has(videoId)
-  const isFollowed = store.followedUsers.has(author.id)
+  const isLiked = store.isLiked(videoId)
+  const isFollowed = store.isFollowed(author.id)
 
   const handleLike = () => {
     store.toggleLike(videoId)

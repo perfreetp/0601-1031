@@ -615,6 +615,79 @@
   }
 }
 
+/* ========== 草稿额外样式 ========== */
+.draftMetaRow {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 12rpx;
+  gap: 8rpx;
+}
+
+.metaIcon {
+  font-size: 24rpx;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.metaText {
+  flex: 1;
+  font-size: 22rpx;
+  color: #777;
+  line-height: 1.5;
+}
+
+.draftTagsRow {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 12rpx;
+  gap: 8rpx;
+}
+
+.chipWrap {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.careChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  background: rgba(76, 175, 80, 0.1);
+  color: $color-primary;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+}
+
+.filterBadge {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 6rpx 14rpx;
+  border-radius: $radius-round;
+  font-size: 20rpx;
+}
+
+/* ========== 发布按钮 ========== */
+.publishBtn {
+  background: rgba(76, 175, 80, 0.1);
+  color: $color-primary;
+
+  &:active {
+    background: rgba(76, 175, 80, 0.2);
+  }
+}
+
+/* ========== 回复发送按钮禁用 ========== */
+.replySendDisabled {
+  background: $color-bg-hover;
+  color: #b0b0b0;
+  pointer-events: none;
+}
+
 /* ========== 空状态 ========== */
 .emptyState {
   padding: $spacing-xl * 2 $page-padding;

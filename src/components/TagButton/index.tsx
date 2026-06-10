@@ -4,26 +4,35 @@ import classnames from 'classnames';
 import styles from './index.module.scss';
 
 interface TagButtonProps {
-  label: string;
+  label?: string;
+  children?: React.ReactNode;
   active?: boolean;
   onClick?: () => void;
-  variant?: 'default' | 'primary' | 'outline';
+  variant?: 'default' | 'primary' | 'outline' | 'follow' | 'following' | 'join' | 'joined';
   size?: 'sm' | 'md' | 'lg';
   icon?: string;
   count?: number;
+  disabled?: boolean;
+  loading?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const TagButton: React.FC<TagButtonProps> = ({
   label,
+  children,
   active = false,
   onClick,
   variant = 'default',
   size = 'md',
   icon,
   count,
-  className
+  disabled = false,
+  loading = false,
+  className,
+  style
 }) => {
+  const content = children !== undefined ? children : label;
   return (
     <View
       className={classnames(
@@ -31,12 +40,15 @@ const TagButton: React.FC<TagButtonProps> = ({
         styles[variant],
         styles[size],
         active && styles.active,
+        disabled && styles.disabled,
+        loading && styles.loading,
         className
       )}
-      onClick={onClick}
+      style={style}
+      onClick={() => !disabled && !loading && onClick && onClick()}
     >
       {icon && <Text className={styles.icon}>{icon}</Text>}
-      <Text className={styles.label}>{label}</Text>
+      <Text className={styles.label}>{content}</Text>
       {count !== undefined && (
         <Text className={classnames(styles.count, active && styles.countActive)}>
           {count}

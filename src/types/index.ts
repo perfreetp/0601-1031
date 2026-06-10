@@ -50,8 +50,12 @@ export type CareType = 'water' | 'fertilize' | 'prune' | 'harvest' | 'plant';
 
 export interface CareTag {
   type: CareType;
-  label: string;
+  label?: string;
+  text?: string;
+  date?: string;
   time?: string;
+  amount?: string;
+  note?: string;
 }
 
 // 日历事件类型

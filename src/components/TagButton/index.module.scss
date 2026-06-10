@@ -50,6 +50,69 @@
   }
 }
 
+.follow {
+  background: $color-primary;
+  color: $color-text-white;
+  border: 2rpx solid $color-primary;
+  font-weight: $font-weight-medium;
+
+  &.active,
+  &:active {
+    background: $color-primary-dark;
+    border-color: $color-primary-dark;
+  }
+}
+
+.following {
+  background: $color-bg-page;
+  color: $color-text-secondary;
+  border: 2rpx solid $color-border;
+  font-weight: $font-weight-medium;
+
+  &.active {
+    background: $color-bg-hover;
+  }
+}
+
+.join {
+  background: $color-primary;
+  color: $color-text-white;
+  border: 2rpx solid $color-primary;
+  font-weight: $font-weight-medium;
+
+  &.active,
+  &:active {
+    background: $color-primary-dark;
+    border-color: $color-primary-dark;
+  }
+}
+
+.joined {
+  background: $color-primary-bg;
+  color: $color-primary;
+  border: 2rpx solid $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.disabled {
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+}
+
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+
+  .label {
+    animation: blink 1s infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
 .sm {
   padding: 8rpx 16rpx;
   font-size: $font-size-xs;

@@ -206,13 +206,13 @@ const FollowPage: React.FC = () => {
                     <Text>{formatNumber(expert.followers || 0)} 关注</Text>
                   </View>
                   <View
-                    className={classnames(styles.followBtn, followedUsers.has(expert.id) && styles.followed)}
+                    className={classnames(styles.followBtn, followedUsers.includes(expert.id) && styles.followed)}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFollow(expert.id);
                     }}
                   >
-                    <Text>{followedUsers.has(expert.id) ? '✓ 已关注' : '+ 关注'}</Text>
+                    <Text>{followedUsers.includes(expert.id) ? '✓ 已关注' : '+ 关注'}</Text>
                   </View>
                 </View>
               ))}

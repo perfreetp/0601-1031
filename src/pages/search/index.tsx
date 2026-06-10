@@ -25,12 +25,25 @@ const Search = () => {
   const filteredVideos = useMemo(() => {
     if (!keyword.trim()) return mockVideos.slice(0, 10)
     const kw = keyword.toLowerCase()
+    const topicNameMap: Record<string, string> = {}
+    mockTopics.forEach(t => { topicNameMap[t.id] = t.name.toLowerCase() })
     return mockVideos
-      .filter(v =>
-        v.title.toLowerCase().includes(kw) ||
-        v.description.toLowerCase().includes(kw) ||
-        v.careTags?.some(t => t.includes(kw))
-      )
+      .filter(v => {
+        const matchTitle = v.title.toLowerCase().includes(kw)
+        const matchDesc = v.description.toLowerCase().includes(kw)
+        const matchCare = v.careTags?.some(t => {
+          const tagStr = typeof t === 'object' && t !== null
+            ? `${(t as any).type || ''} ${(t as any).text || ''} ${(t as any).amount || ''} ${(t as any).note || ''}`.toLowerCase()
+            : String(t).toLowerCase()
+          return tagStr.includes(kw)
+        })
+        const matchTopic = v.topicIds?.some(tid => topicNameMap[tid]?.includes(kw))
+        const matchAuthor = mockUsers.find(u => u.id === v.userId)
+          ?.nickname.toLowerCase().includes(kw)
+        const matchCity = mockUsers.find(u => u.id === v.userId)
+          ?.city?.toLowerCase().includes(kw)
+        return matchTitle || matchDesc || matchCare || matchTopic || matchAuthor || matchCity
+      })
       .slice(0, 10)
   }, [keyword])
 
@@ -39,7 +52,9 @@ const Search = () => {
     const kw = keyword.toLowerCase()
     return mockTopics.filter(t =>
       t.name.toLowerCase().includes(kw) ||
-      t.description.toLowerCase().includes(kw)
+      t.description.toLowerCase().includes(kw) ||
+      (t as any).city?.toLowerCase().includes(kw) ||
+      (t as any).season?.toLowerCase().includes(kw)
     )
   }, [keyword])
 
@@ -48,7 +63,9 @@ const Search = () => {
     const kw = keyword.toLowerCase()
     return mockUsers.filter(u =>
       u.nickname.toLowerCase().includes(kw) ||
-      u.bio.toLowerCase().includes(kw)
+      u.bio.toLowerCase().includes(kw) ||
+      u.city?.toLowerCase().includes(kw) ||
+      u.expertTag?.toLowerCase().includes(kw)
     )
   }, [keyword])
 
@@ -58,7 +75,7 @@ const Search = () => {
     return mockQuestions.filter(q =>
       q.title.toLowerCase().includes(kw) ||
       q.content.toLowerCase().includes(kw) ||
-      q.tags?.some(t => t.includes(kw))
+      q.tags?.some(t => t.toLowerCase().includes(kw))
     )
   }, [keyword])
 
@@ -216,7 +233,7 @@ const Search = () => {
           filteredUsers.length === 0 ? renderEmpty() : (
             <View className={styles.userList}>
               {filteredUsers.map(user => {
-                const isFollowed = store.followedUsers.has(user.id)
+                const isFollowed = store.isFollowed(user.id)
                 return (
                   <View key={user.id} className={styles.userCard}>
                     <UserAvatar userId={user.id} size='xl' showExpert />
