@@ -1,0 +1,234 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.clickable {
+  transition: all $transition-base;
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.waterfall {
+  margin-bottom: $spacing-md;
+}
+
+.list {
+  display: flex;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  gap: $spacing-md;
+}
+
+.small {
+  padding: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.coverWrapper {
+  position: relative;
+  width: 100%;
+
+  .waterfall & {
+    aspect-ratio: 3 / 4;
+  }
+
+  .list & {
+    width: 200rpx;
+    height: 260rpx;
+    flex-shrink: 0;
+    border-radius: $radius-md;
+    overflow: hidden;
+  }
+
+  .small & {
+    width: 120rpx;
+    height: 160rpx;
+    flex-shrink: 0;
+    border-radius: $radius-sm;
+    overflow: hidden;
+  }
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: $color-bg-hover;
+}
+
+.durationBadge {
+  position: absolute;
+  right: $spacing-sm;
+  bottom: $spacing-sm;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+}
+
+.durationText {
+  color: $color-text-white;
+  font-size: 20rpx;
+}
+
+.viewsBadge {
+  position: absolute;
+  left: $spacing-sm;
+  top: $spacing-sm;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+}
+
+.viewsText {
+  color: $color-text-white;
+  font-size: 20rpx;
+}
+
+.careTags {
+  position: absolute;
+  left: $spacing-sm;
+  bottom: $spacing-sm;
+  display: flex;
+  gap: $spacing-xs;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.careTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx 10rpx;
+  border-radius: $radius-sm;
+  backdrop-filter: blur(10rpx);
+}
+
+.careTagText {
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+}
+
+.content {
+  padding: $spacing-md;
+
+  .list & {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .small & {
+    flex: 1;
+    padding: 0;
+    padding-left: $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+  @include text-ellipsis-multi(2);
+
+  .list & {
+    font-size: 28rpx;
+  }
+
+  .small & {
+    font-size: 24rpx;
+  }
+}
+
+.metaRow {
+  margin-top: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.plantTag {
+  background: $tag-plant-bg;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+}
+
+.plantTagText {
+  font-size: 20rpx;
+  color: $color-primary;
+}
+
+.cityText {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.authorRow {
+  margin-top: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  .list & {
+    margin-top: auto;
+  }
+}
+
+.authorName {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex: 1;
+  @include text-ellipsis;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.likeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx 8rpx;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(1.1);
+  }
+}
+
+.likeIcon {
+  font-size: 28rpx;
+}
+
+.likeCount {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.likedText {
+  color: $color-error;
+}
+
+.liked {
+  .likeIcon {
+    animation: popIn 0.3s ease;
+  }
+}
+
+@keyframes popIn {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}

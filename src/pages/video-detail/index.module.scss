@@ -1,0 +1,304 @@
+@import "@/styles/variables.scss";
+
+.page {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  padding-bottom: 120rpx;
+}
+
+.videoSection {
+  width: 100%;
+  background-color: #000;
+  position: relative;
+}
+
+.videoCover {
+  width: 100%;
+  height: 960rpx;
+  display: block;
+}
+
+.playIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120rpx;
+  height: 120rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #fff;
+}
+
+.videoDuration {
+  position: absolute;
+  bottom: 24rpx;
+  right: 24rpx;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-sm;
+  font-size: 24rpx;
+}
+
+.infoSection {
+  padding: $spacing-4;
+  background-color: #fff;
+  margin-bottom: $spacing-3;
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-4;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.authorText {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.authorName {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.expertBadge {
+  font-size: 20rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #FF9800, #FFC107);
+  padding: 2rpx 12rpx;
+  border-radius: $radius-round;
+}
+
+.authorMeta {
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.videoTitle {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: $text-primary;
+  line-height: 1.5;
+  margin-bottom: $spacing-3;
+}
+
+.videoDesc {
+  font-size: 28rpx;
+  color: $text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-4;
+}
+
+.careTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin-bottom: $spacing-4;
+}
+
+.careTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 10rpx 20rpx;
+  border-radius: $radius-md;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.waterTag { background: rgba(100, 181, 246, 0.15); color: $color-care-water; }
+.fertilizeTag { background: rgba(141, 110, 99, 0.15); color: $color-care-fertilize; }
+.pruneTag { background: rgba(240, 98, 146, 0.15); color: $color-care-prune; }
+.harvestTag { background: rgba(255, 213, 79, 0.2); color: $color-care-harvest; }
+.plantTag { background: rgba(76, 175, 80, 0.15); color: $color-care-plant; }
+
+.topicTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.topicTag {
+  font-size: 26rpx;
+  color: $primary-dark;
+  background-color: rgba(76, 175, 80, 0.08);
+  padding: 8rpx 20rpx;
+  border-radius: $radius-round;
+}
+
+.statsSection {
+  padding: $spacing-4;
+  background-color: #fff;
+  margin-bottom: $spacing-3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.statValue {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.statLabel {
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.commentSection {
+  padding: $spacing-4;
+  background-color: #fff;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-4;
+}
+
+.sectionTitle {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.viewAll {
+  font-size: 26rpx;
+  color: $text-tertiary;
+}
+
+.commentItem {
+  display: flex;
+  gap: $spacing-3;
+  padding-bottom: $spacing-4;
+  margin-bottom: $spacing-4;
+  border-bottom: 1rpx solid $border-light;
+}
+
+.commentItem:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.commentContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.commentName {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.commentTime {
+  font-size: 22rpx;
+  color: $text-tertiary;
+}
+
+.commentText {
+  font-size: 28rpx;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.commentActions {
+  display: flex;
+  gap: $spacing-4;
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-3 $spacing-4;
+  padding-bottom: calc(#{$spacing-3} + env(safe-area-inset-bottom));
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.inputBox {
+  flex: 1;
+  height: 72rpx;
+  background-color: $bg-secondary;
+  border-radius: $radius-round;
+  padding: 0 $spacing-4;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: $text-placeholder;
+}
+
+.iconButtons {
+  display: flex;
+  gap: $spacing-4;
+}
+
+.iconBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rpx;
+  font-size: 20rpx;
+  color: $text-secondary;
+}
+
+.iconNum {
+  font-size: 20rpx;
+}
+
+.iconActive {
+  color: $primary-color;
+}
+
+.shareActive {
+  color: $color-care-harvest;
+}

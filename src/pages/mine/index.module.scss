@@ -1,0 +1,386 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+/* Header */
+.header {
+  padding: $spacing-xl $page-padding $spacing-xl;
+  background: linear-gradient(135deg, #A5D6A7 0%, #4CAF50 60%, #388E3C 100%);
+  border-radius: 0 0 48rpx 48rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -80rpx;
+  right: -80rpx;
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: $radius-round;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -60rpx;
+  left: -40rpx;
+  width: 200rpx;
+  height: 200rpx;
+  background: rgba(255, 193, 7, 0.15);
+  border-radius: $radius-round;
+}
+
+.topRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: $spacing-lg;
+  gap: $spacing-md;
+}
+
+.topIcon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 28rpx;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.topBadge {
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  background: $color-error;
+  border-radius: $radius-round;
+  padding: 0 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18rpx;
+  color: $color-text-white;
+  border: 2rpx solid #4CAF50;
+}
+
+.userInfo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-round;
+  border: 6rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+  background: #fff;
+  display: block;
+}
+
+.editIcon {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  background: $gradient-sunshine;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 152, 0, 0.4);
+  font-size: 22rpx;
+}
+
+.infoContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.userName {
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  @include text-ellipsis;
+}
+
+.expertBadge {
+  padding: 4rpx 12rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: $radius-xs;
+  font-size: 18rpx;
+  color: $color-text-white;
+  flex-shrink: 0;
+}
+
+.bioText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: $spacing-md;
+  @include text-ellipsis-multi(1);
+}
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.locationText {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.statsRow {
+  position: relative;
+  z-index: 1;
+  margin-top: $spacing-xl;
+  display: flex;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10rpx);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 2rpx;
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.statValue {
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  line-height: 1.2;
+  margin-bottom: 4rpx;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Menu */
+.menuSection {
+  margin: $spacing-md $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.menuHeader {
+  padding: $spacing-md;
+  border-bottom: 2rpx solid $color-divider;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.menuMore {
+  font-size: $font-size-sm;
+  color: $color-primary;
+}
+
+.worksGrid {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+}
+
+.workPreview {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  background: $color-bg-hover;
+  position: relative;
+  overflow: hidden;
+}
+
+.workCover {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.workBadge {
+  position: absolute;
+  left: $spacing-xs;
+  bottom: $spacing-xs;
+  padding: 4rpx 8rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: $radius-xs;
+  font-size: 18rpx;
+  color: $color-text-white;
+}
+
+.menuItems {
+  padding: $spacing-sm 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-md;
+  transition: all $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+
+  &:not(:last-child) {
+    border-bottom: 2rpx solid $color-divider;
+    margin: 0 $spacing-md;
+  }
+}
+
+.menuIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  font-size: 28rpx;
+  background: $color-primary-bg;
+  flex-shrink: 0;
+}
+
+.menuItemContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuItemTitle {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.menuItemSubtitle {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}
+
+.menuRight {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  flex-shrink: 0;
+}
+
+.menuCount {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  background: $color-primary-bg;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-button;
+}
+
+.menuArrow {
+  font-size: 28rpx;
+  color: $color-text-tertiary;
+}
+
+.menuBadgeDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+  background: $color-error;
+}
+
+/* 草稿箱小预览 */
+.draftHint {
+  padding: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  background: linear-gradient(90deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.1));
+  margin: 0 $spacing-md $spacing-md;
+  border-radius: $radius-md;
+  border-left: 6rpx solid $color-sunshine;
+}
+
+.draftIcon {
+  font-size: 36rpx;
+}
+
+.draftText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.draftBtn {
+  padding: $spacing-xs $spacing-md;
+  background: $gradient-sunshine;
+  border-radius: $radius-button;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+  box-shadow: 0 4rpx 12rpx rgba(255, 152, 0, 0.3);
+
+  &:active {
+    transform: scale(0.96);
+  }
+}

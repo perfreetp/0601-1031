@@ -1,0 +1,255 @@
+@use '@/styles/variables.scss' as *;
+
+.header {
+  padding: $spacing-lg $page-padding $spacing-md;
+  background: $gradient-header;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  padding: $spacing-sm $spacing-lg;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: $spacing-lg;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.searchIcon {
+  font-size: 32rpx;
+  color: $color-text-tertiary;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.searchPlaceholder {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.titleText {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  background: linear-gradient(135deg, $color-primary-dark, $color-sunshine);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.headerActions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.headerBtn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.btnIcon {
+  font-size: 28rpx;
+}
+
+.badgeDot {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: $color-error;
+  border-radius: $radius-round;
+}
+
+.filterSection {
+  margin-bottom: $spacing-md;
+}
+
+.filterRow {
+  margin-bottom: $spacing-sm;
+}
+
+.filterLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-right: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.filterTags {
+  display: inline-flex;
+  gap: $spacing-sm;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg $page-padding $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.sectionMore {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.topicsSlider {
+  margin-bottom: $spacing-md;
+  padding-left: $page-padding;
+  @include scroll-x-container;
+}
+
+.topicCard {
+  @include scroll-x-item(440rpx);
+  margin-right: $spacing-md;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+  position: relative;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.topicCover {
+  width: 100%;
+  height: 220rpx;
+  display: block;
+}
+
+.topicBadge {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  background: linear-gradient(135deg, $color-error, $color-warning);
+  padding: 4rpx 12rpx;
+  border-radius: $radius-sm;
+}
+
+.badgeText {
+  font-size: 18rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.topicInfo {
+  padding: $spacing-md;
+}
+
+.topicName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include text-ellipsis;
+  margin-bottom: $spacing-xs;
+}
+
+.topicDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  @include text-ellipsis-multi(1);
+  margin-bottom: $spacing-sm;
+}
+
+.topicStats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topicStat {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.contentArea {
+  padding: 0 $page-padding;
+}
+
+.viewToggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: $spacing-md;
+  gap: $spacing-xs;
+}
+
+.toggleBtn {
+  padding: $spacing-xs $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  box-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.04);
+}
+
+.toggleText {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.toggleBtn.active {
+  background: $gradient-primary;
+
+  .toggleText {
+    color: $color-text-white;
+  }
+}
+
+.waterfall {
+  columns: 2;
+  column-gap: $spacing-md;
+}
+
+.waterfallItem {
+  break-inside: avoid;
+  margin-bottom: $spacing-md;
+}
+
+.loadMore {
+  padding: $spacing-lg;
+  text-align: center;
+}
+
+.loadMoreText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

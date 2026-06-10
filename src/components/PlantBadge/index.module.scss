@@ -1,0 +1,32 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 4rpx 10rpx;
+}
+
+.md {
+  padding: 6rpx 14rpx;
+}
+
+.icon {
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.label {
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+}
+
+.sm .label {
+  font-size: 18rpx;
+}

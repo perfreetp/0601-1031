@@ -1,0 +1,393 @@
+@import "@/styles/variables.scss";
+
+.page {
+  min-height: 100vh;
+  background-color: $bg-primary;
+  padding-bottom: 140rpx;
+}
+
+.questionHeader {
+  background-color: #fff;
+  padding: $spacing-4;
+  margin-bottom: $spacing-3;
+}
+
+.questionVideoWrap {
+  width: 100%;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $spacing-4;
+  position: relative;
+  background-color: #000;
+}
+
+.questionVideo {
+  width: 100%;
+  height: 420rpx;
+  display: block;
+}
+
+.videoBadge {
+  position: absolute;
+  top: $spacing-3;
+  left: $spacing-3;
+  background-color: rgba(240, 98, 146, 0.95);
+  color: #fff;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.playOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: $primary-color;
+}
+
+.questionAuthorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-3;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.authorText {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.authorName {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.questionMeta {
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.questionTitle {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: $text-primary;
+  line-height: 1.4;
+  margin-bottom: $spacing-3;
+}
+
+.questionContent {
+  font-size: 28rpx;
+  color: $text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-4;
+}
+
+.questionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin-bottom: $spacing-4;
+}
+
+.qTag {
+  padding: 10rpx 20rpx;
+  background-color: rgba(240, 98, 146, 0.08);
+  color: $color-care-prune;
+  border-radius: $radius-round;
+  font-size: 24rpx;
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-5;
+  padding-top: $spacing-3;
+  border-top: 1rpx solid $border-light;
+  font-size: 26rpx;
+  color: $text-tertiary;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.inviteSection {
+  background-color: #fff;
+  padding: $spacing-4;
+  margin-bottom: $spacing-3;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-3;
+}
+
+.sectionTitle {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.titleCount {
+  color: $primary-color;
+}
+
+.inviteList {
+  display: flex;
+  gap: $spacing-3;
+  overflow-x: auto;
+}
+
+.inviteItem {
+  width: 120rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.inviteName {
+  font-size: 22rpx;
+  color: $text-secondary;
+  @include text-ellipsis;
+  width: 100%;
+  text-align: center;
+}
+
+.repliedBadge {
+  font-size: 18rpx;
+  color: $primary-color;
+  background-color: rgba(76, 175, 80, 0.1);
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+}
+
+.answersSection {
+  background-color: #fff;
+  padding: $spacing-4;
+}
+
+.sortTabs {
+  display: flex;
+  gap: $spacing-4;
+  margin-bottom: $spacing-4;
+}
+
+.sortTab {
+  font-size: 26rpx;
+  color: $text-tertiary;
+  padding-bottom: $spacing-2;
+  border-bottom: 4rpx solid transparent;
+}
+
+.sortTabActive {
+  color: $text-primary;
+  font-weight: 600;
+  border-bottom-color: $primary-color;
+}
+
+.answerCard {
+  border-radius: $radius-lg;
+  background-color: $bg-secondary;
+  padding: $spacing-3;
+  margin-bottom: $spacing-4;
+}
+
+.answerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-3;
+}
+
+.answererInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.answererText {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.answererName {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.expertTag {
+  font-size: 18rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #FF9800, #FFC107);
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+}
+
+.answererMeta {
+  font-size: 22rpx;
+  color: $text-tertiary;
+}
+
+.bestBadge {
+  background: linear-gradient(135deg, $color-care-harvest, $color-care-fertilize);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  font-weight: 500;
+}
+
+.answerVideoWrap {
+  width: 100%;
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: $spacing-3;
+  background-color: #000;
+}
+
+.answerVideo {
+  width: 100%;
+  height: 300rpx;
+  display: block;
+}
+
+.smallPlayBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60rpx;
+  height: 60rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: $primary-color;
+}
+
+.answerText {
+  font-size: 28rpx;
+  color: $text-secondary;
+  line-height: 1.6;
+  margin-bottom: $spacing-3;
+}
+
+.answerFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-3;
+  border-top: 1rpx solid $border-light;
+}
+
+.answerActions {
+  display: flex;
+  gap: $spacing-4;
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.actionActive {
+  color: $primary-color;
+}
+
+.answerTime {
+  font-size: 22rpx;
+  color: $text-tertiary;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-3 $spacing-4;
+  padding-bottom: calc(#{$spacing-3} + env(safe-area-inset-bottom));
+  background-color: #fff;
+  display: flex;
+  gap: $spacing-3;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.btnFollow {
+  width: 160rpx;
+  height: 88rpx;
+  border-radius: $radius-round;
+  border: 2rpx solid $primary-color;
+  color: $primary-color;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnAnswer {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  border-radius: $radius-round;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  box-shadow: 0 4rpx 20rpx rgba(76, 175, 80, 0.3);
+}
+
+.btnInvite {
+  width: 200rpx;
+  height: 88rpx;
+  background-color: rgba(255, 152, 0, 0.1);
+  border-radius: $radius-round;
+  color: #FF9800;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+}

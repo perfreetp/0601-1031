@@ -1,0 +1,626 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+.tabArea {
+  background: $color-bg-card;
+  padding: 0 $page-padding;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.contentArea {
+  padding: $spacing-md $page-padding $spacing-xl;
+}
+
+/* ========== 作品瀑布流网格 ========== */
+.worksGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.workCard {
+  width: calc((100% - #{$spacing-sm}) / 2);
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  position: relative;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.workCover {
+  width: 100%;
+  display: block;
+  background: $color-bg-hover;
+}
+
+.workCoverWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.workStatsOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-sm;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.workStat {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  color: #fff;
+  font-size: $font-size-xs;
+  text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.3);
+}
+
+.workStatusTag {
+  position: absolute;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  z-index: 2;
+}
+
+.workInfo {
+  padding: $spacing-sm;
+}
+
+.workTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  line-height: 1.4;
+  @include text-ellipsis-multi(2);
+  margin-bottom: $spacing-xs;
+}
+
+.workMeta {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-sm;
+}
+
+.workActions {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.actionBtn {
+  @include button-reset;
+  flex: 1;
+  height: 52rpx;
+  border-radius: $radius-xs;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  gap: 4rpx;
+
+  &:active {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+}
+
+.editBtn {
+  background: $gradient-primary;
+  color: $color-text-white;
+}
+
+.deleteBtn {
+  background: rgba(245, 63, 63, 0.1);
+  color: $color-error;
+}
+
+.permissionBtn {
+  background: rgba(255, 152, 0, 0.1);
+  color: $color-warning;
+}
+
+/* ========== 草稿卡片特殊样式 ========== */
+.draftCard {
+  border: 2rpx dashed rgba(138, 154, 138, 0.4);
+  background: linear-gradient(135deg, rgba(138, 154, 138, 0.05) 0%, $color-bg-card 60%);
+}
+
+.draftBadge {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  padding: 6rpx 14rpx;
+  border-radius: $radius-xs;
+  background: linear-gradient(135deg, #8A9A8A, #6B7B6B);
+  color: $color-text-white;
+  font-size: 20rpx;
+  font-weight: $font-weight-semibold;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.draftAutoSave {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.continueBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-sm;
+  border-radius: $radius-button;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.25);
+
+  &:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+}
+
+/* ========== 合集卡片样式 ========== */
+.collectionCard {
+  width: 100%;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  display: flex;
+  gap: $spacing-md;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.collectionCovers {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.coverStack {
+  position: absolute;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  background: $color-bg-hover;
+}
+
+.coverStack1 {
+  width: 140rpx;
+  height: 140rpx;
+  top: 20rpx;
+  left: 0;
+  z-index: 1;
+  transform: rotate(-3deg);
+  opacity: 0.7;
+}
+
+.coverStack2 {
+  width: 140rpx;
+  height: 140rpx;
+  top: 20rpx;
+  right: 0;
+  z-index: 2;
+  transform: rotate(3deg);
+  opacity: 0.85;
+}
+
+.coverStack3 {
+  width: 150rpx;
+  height: 150rpx;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.collectionCountBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 56rpx;
+  height: 48rpx;
+  padding: 0 12rpx;
+  border-radius: 24rpx;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: 22rpx;
+  font-weight: $font-weight-bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+}
+
+.collectionInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.collectionName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.4;
+  margin-bottom: $spacing-xs;
+  @include text-ellipsis;
+}
+
+.collectionMeta {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-sm;
+}
+
+.collectionActions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+/* ========== 评论管理 ========== */
+.commentSection {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.commentWorkHeader {
+  padding: $spacing-sm $spacing-md;
+  background: rgba(76, 175, 80, 0.05);
+  border-bottom: 2rpx solid $color-divider;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.commentWorkCover {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.commentWorkTitle {
+  flex: 1;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.commentItem {
+  padding: $spacing-md;
+  border-bottom: 2rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.commentAvatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.commentUserInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.commentUserName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.commentTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.commentDeleteBtn {
+  @include button-reset;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-xs;
+  background: rgba(245, 63, 63, 0.08);
+  color: $color-error;
+  font-size: 20rpx;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.commentContent {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  padding-left: 80rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.commentLikes {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding-left: 80rpx;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.commentReplySection {
+  margin-left: 80rpx;
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+}
+
+.replyItem {
+  padding: $spacing-xs 0;
+  border-bottom: 2rpx solid rgba(0, 0, 0, 0.03);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.replyHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-bottom: 4rpx;
+}
+
+.replyAvatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.replyUserName {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+}
+
+.replyContent {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  line-height: 1.5;
+  padding-left: 56rpx;
+}
+
+.replyInputWrapper {
+  margin: $spacing-sm 0 0 80rpx;
+  padding: $spacing-sm;
+  background: $color-bg-hover;
+  border-radius: $radius-md;
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.replyInput {
+  flex: 1;
+  height: 64rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  padding: 0 $spacing-md;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  border: none;
+  outline: none;
+}
+
+.replySendBtn {
+  @include button-reset;
+  height: 64rpx;
+  padding: 0 $spacing-md;
+  border-radius: $radius-button;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+/* ========== 权限设置弹窗 ========== */
+.permissionMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.permissionPopup {
+  width: 100%;
+  background: $color-bg-card;
+  border-radius: $radius-xl $radius-xl 0 0;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.permissionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+}
+
+.permissionOptions {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.permissionOption {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  background: $color-bg-hover;
+  border: 3rpx solid transparent;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.permissionOptionActive {
+  background: rgba(76, 175, 80, 0.08);
+  border-color: $color-primary;
+}
+
+.permissionIcon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.permissionInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.permissionLabel {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.permissionDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  line-height: 1.4;
+}
+
+.permissionCheck {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-divider;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+}
+
+.permissionCheckActive {
+  background: $gradient-primary;
+  border-color: transparent;
+  color: $color-text-white;
+}
+
+.permissionCancelBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  background: $color-bg-hover;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  margin-top: $spacing-lg;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+/* ========== 空状态 ========== */
+.emptyState {
+  padding: $spacing-xl * 2 $page-padding;
+}
+
+/* ========== 工具类 ========== */
+.spacer {
+  height: 120rpx;
+}

@@ -1,0 +1,431 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+.tabArea {
+  background: $color-bg-card;
+  padding: 0 $page-padding;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $page-padding $spacing-sm;
+}
+
+.headerTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.markAllBtn {
+  @include button-reset;
+  padding: $spacing-xs $spacing-md;
+  background: $color-primary-bg;
+  color: $color-primary;
+  font-size: $font-size-xs;
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.listSection {
+  padding: $spacing-md $page-padding $spacing-xl;
+}
+
+.notificationCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  position: relative;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.99);
+    opacity: 0.95;
+  }
+}
+
+.unreadDot {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+  background: $color-error;
+}
+
+.cardContent {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.iconCircle {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 36rpx;
+}
+
+.textContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.4;
+  margin-bottom: $spacing-xs;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.cardContentText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+  margin-bottom: $spacing-sm;
+  @include text-ellipsis-multi(2);
+}
+
+.cardTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+/* 养护提醒特殊样式 */
+.careCard {
+  .cardContent {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+}
+
+.careMain {
+  display: flex;
+  gap: $spacing-md;
+  align-items: flex-start;
+}
+
+.plantPreview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  overflow: hidden;
+}
+
+.plantImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.careInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.careTitleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.careTag {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+}
+
+.careTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.careDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+  margin-bottom: $spacing-sm;
+}
+
+.careActions {
+  display: flex;
+  gap: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 2rpx solid $color-divider;
+}
+
+.actionBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-sm;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.actionPrimary {
+  background: $gradient-primary;
+  color: $color-text-white;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+}
+
+.actionSecondary {
+  background: $color-bg-hover;
+  color: $color-text-secondary;
+}
+
+.actionDone {
+  background: $color-bg-hover;
+  color: $color-success;
+}
+
+/* 互动通知样式 */
+.interactionCard {
+  .cardContent {
+    align-items: flex-start;
+  }
+}
+
+.userAvatars {
+  position: relative;
+  width: 80rpx;
+  height: 80rpx;
+  flex-shrink: 0;
+}
+
+.avatarStack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.singleAvatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-bg-card;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.avatarSmall {
+  position: absolute;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-bg-card;
+  background: $color-bg-hover;
+  display: block;
+
+  &:first-child {
+    top: 0;
+    left: 0;
+    z-index: 2;
+  }
+
+  &:last-child {
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+  }
+}
+
+.interactionHighlight {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+/* 系统通知样式 */
+.systemCard {
+  border-left: 8rpx solid $color-info;
+}
+
+.violationCard {
+  border-left: 8rpx solid $color-warning;
+  background: linear-gradient(135deg, #FFF7E6 0%, #ffffff 60%);
+}
+
+.officialCard {
+  border-left: 8rpx solid $color-primary;
+}
+
+.systemIcon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 36rpx;
+}
+
+.warningBg {
+  background: linear-gradient(135deg, rgba(255, 125, 0, 0.15) 0%, rgba(245, 63, 63, 0.1) 100%);
+}
+
+.infoBg {
+  background: rgba(100, 181, 246, 0.12);
+}
+
+.officialBg {
+  background: rgba(76, 175, 80, 0.12);
+}
+
+.systemBadge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+}
+
+.violationBadge {
+  background: linear-gradient(135deg, $color-warning, $color-error);
+  color: $color-text-white;
+}
+
+.officialBadge {
+  background: $gradient-primary;
+  color: $color-text-white;
+}
+
+.systemBadge {
+  background: rgba(100, 181, 246, 0.2);
+  color: $color-info;
+}
+
+/* 即将到来的提醒区域 */
+.upcomingSection {
+  padding: 0 $page-padding $spacing-md;
+}
+
+.upcomingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.upcomingTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.upcomingMore {
+  font-size: $font-size-xs;
+  color: $color-primary;
+}
+
+.upcomingCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.upcomingPlantImg {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.upcomingInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.upcomingTypeTag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: 20rpx;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.upcomingName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.upcomingTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.upcomingAction {
+  @include button-reset;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: 32rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.emptyState {
+  padding: $spacing-xl * 2 $page-padding;
+}

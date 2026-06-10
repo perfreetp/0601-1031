@@ -1,0 +1,400 @@
+@import "@/styles/variables.scss";
+
+.page {
+  min-height: 100vh;
+  background-color: $bg-primary;
+}
+
+.searchBar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: #fff;
+  padding: $spacing-3 $spacing-4;
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  border-bottom: 1rpx solid $border-light;
+}
+
+.searchInputWrap {
+  flex: 1;
+  height: 72rpx;
+  background-color: $bg-secondary;
+  border-radius: $radius-round;
+  padding: 0 $spacing-4;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.searchIcon {
+  font-size: 28rpx;
+  color: $text-tertiary;
+}
+
+.searchInput {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: $text-primary;
+  background: transparent;
+}
+
+.cancelBtn {
+  font-size: 28rpx;
+  color: $text-secondary;
+  flex-shrink: 0;
+}
+
+.categoryTabs {
+  display: flex;
+  background-color: #fff;
+  padding: 0 $spacing-4;
+  border-bottom: 1rpx solid $border-light;
+  position: sticky;
+  top: 120rpx;
+  z-index: 40;
+}
+
+.catTab {
+  padding: $spacing-3 $spacing-4;
+  font-size: 26rpx;
+  color: $text-tertiary;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.catTabActive {
+  color: $text-primary;
+  font-weight: 600;
+}
+
+.catTabActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  border-radius: $radius-round;
+}
+
+.catCount {
+  font-size: 22rpx;
+  color: $primary-color;
+  margin-left: 6rpx;
+  font-weight: 500;
+}
+
+.filterRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-3 $spacing-4;
+  background-color: $bg-primary;
+}
+
+.resultCount {
+  font-size: 24rpx;
+  color: $text-tertiary;
+}
+
+.sortOptions {
+  display: flex;
+  gap: $spacing-4;
+}
+
+.sortItem {
+  font-size: 24rpx;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.sortItemActive {
+  color: $primary-color;
+  font-weight: 500;
+}
+
+.resultsSection {
+  padding: 0 $spacing-3 $spacing-4;
+}
+
+/* Video Grid */
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-3;
+}
+
+.videoItem {
+  background-color: #fff;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.videoCover {
+  position: relative;
+  width: 100%;
+}
+
+.videoImg {
+  width: 100%;
+  height: 320rpx;
+  display: block;
+}
+
+.videoDuration {
+  position: absolute;
+  bottom: 8rpx;
+  right: 8rpx;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-sm;
+}
+
+.videoOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-3 $spacing-2;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  display: flex;
+  justify-content: space-between;
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.videoInfo {
+  padding: $spacing-3;
+}
+
+.videoTitle {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: $text-primary;
+  line-height: 1.4;
+  margin-bottom: $spacing-2;
+  @include text-ellipsis-multi(2);
+}
+
+.videoMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.authorName {
+  font-size: 22rpx;
+  color: $text-tertiary;
+  @include text-ellipsis;
+}
+
+/* Topic Cards */
+.topicList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.topicCard {
+  background-color: #fff;
+  border-radius: $radius-lg;
+  padding: $spacing-4;
+  box-shadow: $shadow-card;
+  display: flex;
+  gap: $spacing-3;
+  align-items: center;
+}
+
+.topicIcon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: $radius-lg;
+  background: linear-gradient(135deg, $gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  flex-shrink: 0;
+}
+
+.topicInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.topicTitle {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 8rpx;
+}
+
+.topicDesc {
+  font-size: 24rpx;
+  color: $text-tertiary;
+  margin-bottom: 8rpx;
+  @include text-ellipsis;
+}
+
+.topicStats {
+  font-size: 22rpx;
+  color: $text-tertiary;
+  display: flex;
+  gap: $spacing-3;
+}
+
+.joinBtn {
+  padding: $spacing-2 $spacing-4;
+  background: linear-gradient(135deg, $primary-color, $primary-dark);
+  color: #fff;
+  border-radius: $radius-round;
+  font-size: 24rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.joinBtnJoined {
+  background-color: $bg-secondary;
+  color: $text-tertiary;
+}
+
+/* User List */
+.userList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.userCard {
+  background-color: #fff;
+  border-radius: $radius-lg;
+  padding: $spacing-4;
+  box-shadow: $shadow-card;
+  display: flex;
+  gap: $spacing-3;
+  align-items: center;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.userNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.userName {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.expertBadge {
+  font-size: 18rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #FF9800, #FFC107);
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+}
+
+.userBio {
+  font-size: 24rpx;
+  color: $text-secondary;
+  @include text-ellipsis;
+}
+
+.userStats {
+  font-size: 22rpx;
+  color: $text-tertiary;
+  display: flex;
+  gap: $spacing-3;
+}
+
+/* Q&A Cards */
+.qaList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.qaCard {
+  background-color: #fff;
+  border-radius: $radius-lg;
+  padding: $spacing-4;
+  box-shadow: $shadow-card;
+}
+
+.qaTag {
+  display: inline-block;
+  font-size: 20rpx;
+  color: $color-care-prune;
+  background-color: rgba(240, 98, 146, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  margin-bottom: $spacing-2;
+}
+
+.qaTitle {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $text-primary;
+  line-height: 1.4;
+  margin-bottom: $spacing-2;
+}
+
+.qaMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-3;
+  border-top: 1rpx solid $border-light;
+}
+
+.qaAuthor {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  font-size: 22rpx;
+  color: $text-tertiary;
+}
+
+.qaStats {
+  font-size: 22rpx;
+  color: $text-tertiary;
+  display: flex;
+  gap: $spacing-3;
+}
+
+.hotBadge {
+  color: #FF5722;
+  font-weight: 500;
+}
+
+.highlight {
+  color: $primary-color;
+  font-weight: 500;
+}

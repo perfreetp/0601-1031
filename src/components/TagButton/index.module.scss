@@ -1,0 +1,93 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  white-space: nowrap;
+  transition: all $transition-fast;
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.default {
+  background: $color-bg-hover;
+  color: $color-text-secondary;
+  border: 2rpx solid transparent;
+
+  &.active {
+    background: $gradient-primary;
+    color: $color-text-white;
+    box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+  }
+}
+
+.primary {
+  background: $color-primary-bg;
+  color: $color-primary;
+  border: 2rpx solid transparent;
+
+  &.active {
+    background: $color-primary;
+    color: $color-text-white;
+  }
+}
+
+.outline {
+  background: transparent;
+  color: $color-text-secondary;
+  border: 2rpx solid $color-border;
+
+  &.active {
+    border-color: $color-primary;
+    color: $color-primary;
+    background: $color-primary-bg;
+  }
+}
+
+.sm {
+  padding: 8rpx 16rpx;
+  font-size: $font-size-xs;
+  border-radius: $radius-button;
+}
+
+.md {
+  padding: 12rpx 24rpx;
+  font-size: $font-size-sm;
+  border-radius: $radius-button;
+}
+
+.lg {
+  padding: 16rpx 32rpx;
+  font-size: $font-size-md;
+  border-radius: $radius-button;
+}
+
+.icon {
+  font-size: inherit;
+  line-height: 1;
+}
+
+.label {
+  font-size: inherit;
+  line-height: 1;
+}
+
+.count {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+  margin-left: $spacing-xs;
+}
+
+.countActive {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}

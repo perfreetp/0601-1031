@@ -1,0 +1,371 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+}
+
+/* Tabs */
+.tabArea {
+  background: $color-bg-card;
+  padding: 0 $page-padding;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* 好友动态 */
+.storiesSection {
+  padding: $spacing-md $page-padding;
+  background: $gradient-header;
+  border-bottom: 2rpx solid $color-divider;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.titleText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.moreText {
+  font-size: $font-size-sm;
+  color: $color-primary;
+}
+
+.storiesList {
+  @include scroll-x-container;
+}
+
+.storyItem {
+  @include scroll-x-item(auto);
+  margin-right: $spacing-lg;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.storyAvatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: $radius-round;
+  padding: 3rpx;
+  background: $gradient-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.storyAvatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-bg-card;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.addStory {
+  background: transparent;
+  border: 3rpx dashed $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addStoryIcon {
+  font-size: 40rpx;
+  color: $color-primary;
+}
+
+.storyName {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  max-width: 104rpx;
+  @include text-ellipsis;
+}
+
+/* Feed */
+.feedSection {
+  padding: $spacing-md $page-padding;
+}
+
+.emptyFeed {
+  padding: $spacing-xl * 3 $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emptyIcon {
+  font-size: 100rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.emptyDesc {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: $spacing-lg;
+}
+
+/* Q&A Section */
+.qaSection {
+  padding: $spacing-md $page-padding;
+}
+
+.qaCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  &:active {
+    transform: scale(0.99);
+    opacity: 0.95;
+  }
+}
+
+.qaHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.qaBadge {
+  padding: 4rpx 12rpx;
+  background: linear-gradient(135deg, $color-petal-light, $color-petal);
+  border-radius: $radius-xs;
+  font-size: 18rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.qaTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-left: auto;
+}
+
+.qaQuestion {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: 1.5;
+  margin-bottom: $spacing-md;
+}
+
+.qaContent {
+  display: flex;
+  gap: $spacing-md;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.qaCover {
+  width: 180rpx;
+  height: 240rpx;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+  display: block;
+}
+
+.qaDesc {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  @include text-ellipsis-multi(4);
+}
+
+.qaFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-md;
+  border-top: 2rpx solid $color-divider;
+}
+
+.qaInvite {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.qaInviteLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.inviteAvatars {
+  display: flex;
+}
+
+.inviteAvatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: $radius-round;
+  margin-left: -8rpx;
+  border: 2rpx solid $color-bg-card;
+  background: $color-bg-hover;
+  display: block;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+.qaStats {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.qaStat {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+/* Experts Section */
+.expertSection {
+  padding: $spacing-md $page-padding $spacing-xl;
+}
+
+.expertList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.expertCard {
+  width: calc(50% - 12rpx);
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.expertAvatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: $radius-round;
+  margin-bottom: $spacing-sm;
+  background: $color-bg-hover;
+  padding: 2rpx;
+  background: $gradient-primary;
+}
+
+.expertAvatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-bg-card;
+  display: block;
+}
+
+.expertName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+  @include text-ellipsis;
+  max-width: 100%;
+}
+
+.expertTag {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  background: $color-primary-bg;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  margin-bottom: $spacing-xs;
+}
+
+.expertBio {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  line-height: 1.5;
+  @include text-ellipsis-multi(1);
+  margin-bottom: $spacing-md;
+  width: 100%;
+}
+
+.followBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-sm;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-button;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.25);
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &.followed {
+    background: $color-bg-hover;
+    color: $color-text-secondary;
+    box-shadow: none;
+  }
+}
+
+.askBtn {
+  position: fixed;
+  right: $page-padding;
+  bottom: 140rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, $color-petal-light, $color-petal);
+  box-shadow: 0 8rpx 24rpx rgba(240, 98, 146, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all $transition-fast;
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.askIcon {
+  font-size: 36rpx;
+  margin-bottom: 2rpx;
+}
+
+.askText {
+  font-size: 18rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}

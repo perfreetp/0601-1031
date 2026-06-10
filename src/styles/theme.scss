@@ -1,0 +1,55 @@
+// ============================================
+// 主题配色变量 - 绿芽 GrowGram (城市阳台种植短视频平台)
+// ============================================
+
+// 品牌主题色：抹茶绿系列
+$color-primary: #4CAF50;
+$color-primary-light: #81C784;
+$color-primary-dark: #388E3C;
+$color-primary-bg: rgba(76, 175, 80, 0.08);
+
+// 辅助业务色
+$color-sunshine: #FF9800;
+$color-sunshine-light: #FFB74D;
+$color-water: #64B5F6;
+$color-water-light: #90CAF9;
+$color-soil: #8D6E63;
+$color-soil-light: #A1887F;
+$color-petal: #F06292;
+$color-petal-light: #F48FB1;
+$color-harvest: #FFD54F;
+
+// 功能色
+$color-success: #00B42A;
+$color-warning: #FF7D00;
+$color-error: #F53F3F;
+$color-info: #64B5F6;
+
+// 背景色
+$color-bg-page: #F5F9F5;
+$color-bg-card: #ffffff;
+$color-bg-hover: #EEF5EE;
+$color-bg-tabbar: #ffffff;
+
+// 文本色
+$color-text-primary: #2E3A2E;
+$color-text-secondary: #5A6A5A;
+$color-text-tertiary: #8A9A8A;
+$color-text-disabled: #C9CDD4;
+$color-text-white: #ffffff;
+
+// 边框色
+$color-border: #E0E8E0;
+$color-divider: #EEF5EE;
+
+// 标签背景色（业务相关）
+$tag-water-bg: rgba(100, 181, 246, 0.12);
+$tag-fertilize-bg: rgba(141, 110, 99, 0.12);
+$tag-prune-bg: rgba(240, 98, 146, 0.12);
+$tag-harvest-bg: rgba(255, 213, 79, 0.2);
+$tag-plant-bg: rgba(76, 175, 80, 0.12);
+
+// 渐变
+$gradient-primary: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
+$gradient-header: linear-gradient(180deg, #E8F5E9 0%, #F5F9F5 100%);
+$gradient-sunshine: linear-gradient(135deg, #FFB74D 0%, #FF9800 100%);

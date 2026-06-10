@@ -1,0 +1,68 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatarWrapper {
+  position: relative;
+  border-radius: $radius-round;
+  overflow: hidden;
+  background: $color-bg-hover;
+  flex-shrink: 0;
+
+  &.expert {
+    padding: 2rpx;
+    background: $gradient-primary;
+  }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: $radius-round;
+  display: block;
+}
+
+.expertBadge {
+  position: absolute;
+  right: -4rpx;
+  bottom: -4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: $radius-round;
+  background: $gradient-primary;
+  color: $color-text-white;
+  font-size: 18rpx;
+  font-weight: $font-weight-bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid $color-bg-card;
+}
+
+.nameRow {
+  margin-top: $spacing-xs;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  max-width: 160rpx;
+}
+
+.nickname {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  @include text-ellipsis;
+  max-width: 120rpx;
+}
+
+.expertTag {
+  flex-shrink: 0;
+  font-size: 18rpx;
+  color: $color-primary;
+  background: $color-primary-bg;
+  padding: 2rpx 8rpx;
+  border-radius: $radius-xs;
+}
